@@ -1,0 +1,30 @@
+\begin{abstract}
+A level map on a finite set may have many points in high levels. When the level sizes grow at most as $a^n$, the weights $q^n$ nevertheless have uniformly small tails if $aq<1$. We give an explicit cutoff independent of both the set and the map.
+\end{abstract}
+\section{Uniform estimate}
+\begin{theorem}
+Let $a,q\geq 0$, $aq<1$ and $\varepsilon>0$. There is an integer $B\geq 0$ such that the following holds for every finite set $I$ and every function $s:I\to\mathbb N_0$. Suppose
+\[
+ s(i)\ge B\quad(i\in I),\qquad
+ m_n=\#\{i\in I:s(i)=n\}\le a^n\quad(n\ge0).
+\]
+Then $\sum_{i\in I}q^{s(i)}\le\varepsilon$.
+\end{theorem}
+\begin{proof}
+Write $r=aq$. If $r=0$, take $B=1$. Either $q=0$ and all terms vanish, or $a=0$ and all positive levels are empty. If $0<r<1$, take
+\[
+ B=\max\left\{0,\left\lceil\frac{\log(1/(\varepsilon(1-r)))}{\log(1/r)}\right\rceil\right\}.
+\]
+Then $r^B\le\varepsilon(1-r)$. The level sets partition $I$. Grouping the terms and using nonnegativity gives
+\[
+ \sum_{i\in I}q^{s(i)}
+ =\sum_{n\ge B}m_nq^n
+ \le\sum_{n\ge B}r^n
+ =\frac{r^B}{1-r}\le\varepsilon .
+\]
+The first series has finite support, so the argument requires no interchange of infinite sums.
+\end{proof}
+\section{The endpoint}
+The condition $aq<1$ cannot in general be relaxed to $aq\le1$. With $a=q=1$, a single point at level $B$ has weight one for every cutoff, contradicting the claim for $\varepsilon=1/2$.
+
+\smallskip\noindent\textit{Formal verification.} The declaration \texttt{main\_result} in \texttt{Proof.lean} quantifies over the ambient type after choosing $B$. The witness there is obtained by convergence of a geometric series.

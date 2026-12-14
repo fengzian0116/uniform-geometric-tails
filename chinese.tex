@@ -1,0 +1,30 @@
+\begin{abstract}
+有限集的元素按层编号，第 $n$ 层至多有 $a^n$ 个元素，每个元素的权重为 $q^n$。当 $aq<1$ 时，所有高层的总权重可以一致地压到任意给定的正数以下。本文给出只依赖于增长率、衰减率和误差限的显式截断位置。
+\end{abstract}
+\section{一致估计}
+\begin{theorem}
+设 $a,q\geq0$，$aq<1$，$\varepsilon>0$。存在整数 $B\geq0$，使得对任意有限集 $I$ 及映射 $s:I\to\mathbb N_0$，只要
+\[
+ s(i)\ge B\quad(i\in I),\qquad
+ m_n=\#\{i\in I:s(i)=n\}\le a^n\quad(n\ge0),
+\]
+就有 $\sum_{i\in I}q^{s(i)}\le\varepsilon$。
+\end{theorem}
+\begin{proof}
+令 $r=aq$。若 $r=0$，取 $B=1$ 即可。此时或者 $q=0$，每一项权重均为零，或者 $a=0$，所有正整数层均为空。若 $0<r<1$，取
+\[
+ B=\max\left\{0,\left\lceil\frac{\log(1/(\varepsilon(1-r)))}{\log(1/r)}\right\rceil\right\}.
+\]
+由此有 $r^B\le\varepsilon(1-r)$。同一层的元素权重相等。将 $I$ 按层分拆，利用各项非负性和等比级数公式，得到
+\[
+ \sum_{i\in I}q^{s(i)}
+ =\sum_{n\ge B}m_nq^n
+ \le\sum_{n\ge B}r^n
+ =\frac{r^B}{1-r}\le\varepsilon .
+\]
+第一个级数只有有限个非零项，因而不涉及无穷求和次序的交换。
+\end{proof}
+\section{临界情形}
+一般不能把 $aq<1$ 放宽为 $aq\le1$。取 $a=q=1$，对任意截断位置 $B$，都可以只在第 $B$ 层放置一个元素。总权重恒为一，故 $\varepsilon=1/2$ 时结论不成立。
+
+\smallskip\noindent\textbf{形式化核验。} \texttt{Proof.lean} 中的 \texttt{main\_result} 在选定 $B$ 后才量化底集类型。形式证明利用等比级数的收敛性给出截断位置。
